@@ -1,0 +1,7 @@
+.*
+CNAME
+README.md
+wrangler.jsonc
+cloudflare/
+counter/
+node_modules/

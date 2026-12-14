@@ -1,11 +1,18 @@
 {
-  "name": "visitor-counter",
-  "main": "worker.js",
-  "compatibility_date": "2025-01-01",
-  "kv_namespaces": [
-    {
-      "binding": "KV",
-      "id": "b1289478099b445693e76e83abfcf423"
-    }
+  // The site itself, andrewsereda.com. The visitor counter is a separate Worker in counter/.
+  "name": "andrewsereda-com",
+  "main": "cloudflare/site.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    // The repo root is the site. Files that must not be public are listed in .assetsignore.
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "routes": [
+    { "pattern": "andrewsereda.com/*", "zone_name": "andrewsereda.com" },
+    { "pattern": "www.andrewsereda.com/*", "zone_name": "andrewsereda.com" }
   ]
 }
